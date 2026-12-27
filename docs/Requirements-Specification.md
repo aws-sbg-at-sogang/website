@@ -15,7 +15,7 @@
 
 Next.js App Router, TypeScript, React, 기존 Tailwind·디자인 토큰을 유지하며 `output: "export"`로 HTML/CSS/JS를 생성한다. GitHub Pages용 결과물은 `out/`이다. 서버 런타임, 인증 API, DB 및 Storage가 필요하지 않아야 한다.
 
-`content/archive.json`에는 제목·날짜·유형·요약·Markdown 본문을 저장한다. `content/team.json`에는 공개 운영진 정보를, `content/site.json`에는 공식 링크를 저장한다. 이미지는 `public/images/` 또는 HTTPS 링크로 사용한다.
+`content/archive.json`에는 제목·날짜·유형·요약·Markdown 본문을 저장한다. `content/team.json`에는 공개 운영진 정보를, `content/site.json`에는 소개 페이지의 학회 GitHub 등 공식 링크를 저장한다. 이미지는 `public/images/` 또는 HTTPS 링크로 사용한다.
 
 저장소 관리 권한과 배포 권한은 GitHub에서 관리한다. 비밀키를 브라우저에 넣지 않는다. `.env`는 보존·Git 제외하며 정적 사이트는 기존 Supabase 설정을 사용하지 않는다. 배포와 원격 데이터 이관은 별도 요청 전까지 실행하지 않는다.
 
@@ -31,5 +31,5 @@ Next.js App Router, TypeScript, React, 기존 Tailwind·디자인 토큰을 유�
 
 - R-09: 날짜 입력 칸 전체 클릭으로 날짜 선택기를 연다. Markdown 파일 업로드는 제거하고 선택 텍스트·커서 위치에 서식을 삽입하는 버튼 바를 제공한다. 사진 경로의 공백·괄호·한글을 안전하게 인코딩한다.
 
-- R-10: 2026-12-23 디자인 리뉴얼 지시에 따라 `docs/Design-Guide.md`의 Canvas·Ink·Cardinal 팔레트와 공통 반응형 여백을 적용한다. 홈 2단 소개와 SVG, AWS 클라우드·ASBG 활동·기술 분야·Contact, 목록의 이미지 선택형 행, 상세 최대 760px 본문·스크롤 연동 목차·코드 복사를 제공한다. 기존 콘텐츠·데이터·라우팅·정적 배포 및 관리 흐름을 유지한다.
+- R-10: 2026-12-23 디자인 리뉴얼 지시에 따라 `docs/Design-Guide.md`의 Canvas·Ink·Cardinal 팔레트와 공통 반응형 여백을 적용한다. 도트 글꼴을 사용하던 모든 텍스트는 본문 글꼴로 통일한다. 홈 2단 소개와 SVG, AWS 클라우드·ASBG 활동·기술 분야·Contact, 목록의 이미지 선택형 행, 상세 최대 760px 본문·스크롤 연동 목차·코드 복사를 제공한다. 홈과 소개의 연결선 신호는 동작 줄이기 설정을 제외하고 계속 반복한다. 기존 콘텐츠·데이터·라우팅·정적 배포 및 관리 흐름을 유지한다.
 - AT-08: 1920/1440/1024/768/390/360px에서 공통 기준선, 가로 넘침, 홈 뒤로가기 제거, 상세 목차 및 코드 복사·실패 안내를 검증한다.

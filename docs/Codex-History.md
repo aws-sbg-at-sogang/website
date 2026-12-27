@@ -2482,3 +2482,189 @@ PGlite에서는 두 실제 마이그레이션과 RLS를 실행했다. 서버 액
 ### 남은 작업 및 주의사항
 
 - 없음. 실제 메일 발송이나 커밋·푸시·배포는 하지 않았다.
+
+---
+
+## CH-20261227-001 — 도트 글꼴을 본문 글꼴로 통일
+
+- 시작: 2026-12-27 15:37 KST
+- 종료: 2026-12-27 15:39 KST
+- 상태: 완료
+
+### 사용자 명령
+
+> Cloud Infrastructure
+> AWS 서비스, 클라우드 아키텍처, 인프라 설계
+> Networking
+> VPC, DNS, 로드밸런싱, 네트워크 아키텍처
+> DevOps & Cloud Native
+> Docker, Kubernetes, CI/CD, IaC
+> Security
+> IAM, 접근 제어, 클라우드 보안
+> Data & AI
+> 데이터 처리, AI 및 머신러닝 서비스
+> System & Operations
+> 서버 운영, 모니터링, 장애 대응, 비용 최적화 여기에서 분야명에 적용된 도트 글씨 안 어울려. 글자 크기, 굵기, 색 차이 정도면 속내용과 구분이 잘 되니까 글자는 내용이랑 똑같은 글꼴 사용해줘. 도트 같은 글씨체 적용된 모든 부분을 이런식으로 수정해줘.
+
+### 추가 지시
+
+- 없음
+
+### 명세 근거
+
+- docs/Requirements-Specification.md R-10, AT-05·08 및 docs/Functional-Specification.md 기술 아카이브 디자인
+
+### 수행 내용
+
+- 사용자 지시에 따라 Mona12 적용부를 SUIT로 통일하고 분야명은 18px·700, 설명은 기존 16px·400으로 구분했다. 도트 글꼴이 아닌 LevelUp과 SVG 워드마크는 유지했다.
+
+### 결과물
+
+| 파일 또는 대상 | 변경 내용 |
+| --- | --- |
+| `app/globals.css`, `app/(public)/about/about.module.css` | 공통 글꼴, 라벨 및 소개 항목 굵기 조정 |
+| `docs/Requirements-Specification.md`, `docs/Functional-Specification.md`, `docs/Design-Guide.md` | 사용자 지시에 따른 글꼴 기준 변경 |
+
+### 검증
+
+| 명령 또는 확인 방법 | 결과 |
+| --- | --- |
+| npm run build, npm run typecheck, npm run lint -- --ignore-pattern '.agents/**', git diff --check | 통과 |
+| npm test, npm run test:e2e | 단위 9개, E2E 6개 통과 |
+| Playwright 및 정적 CSS 확인 | 샌드박스 실행 제한 후 승인 환경에서 확인. 360px 홈·소개 분야명 6개 모두 한 줄, 가로 넘침 없음. 빌드 CSS에 Mona12 참조 없음 |
+
+### 남은 작업 및 주의사항
+
+- 없음. 배포하지 않음.
+
+---
+
+## CH-20261227-002 — 소개 페이지 AWS 학습 목록 링크 정리
+
+- 시작: 2026-12-27 15:41 KST
+- 종료: 2026-12-27 15:41 KST
+- 상태: 완료
+
+### 사용자 명령
+
+> AWS Skill Builder를 활용한 체계적인 클라우드 학습
+> AWS Builder Center를 통한 기술 콘텐츠 탐색 및 지식 공유
+> AWS 학생 인증 및 리워드 프로그램 참여
+> 클라우드 실습 및 자격증 준비 기회
+> 다른 대학 및 글로벌 AWS 커뮤니티와의 교류 여기에서 AWS Builder Center 빼고 링크 연결 다 없애줘
+
+### 추가 지시
+
+- 없음
+
+### 명세 근거
+
+- docs/Requirements-Specification.md R-01 및 docs/Functional-Specification.md 화면 /about/
+
+### 수행 내용
+
+- AWS Skill Builder와 리워드 프로그램 링크를 제거하고 다섯 문구와 AWS Builder Center 링크를 유지했다. 명세 변경 없음.
+
+### 결과물
+
+| 파일 또는 대상 | 변경 내용 |
+| --- | --- |
+| `app/(public)/about/page.tsx` | 두 링크를 일반 텍스트로 변경 |
+
+### 검증
+
+| 명령 또는 확인 방법 | 결과 |
+| --- | --- |
+| 변경 파일 ESLint, npm test, npm run build, git diff --check | 통과, 단위 테스트 9개 성공 |
+| out/about/index.html 목록 검사 | 요청 원문 5개 일치, AWS Builder Center 링크만 존재 |
+
+### 남은 작업 및 주의사항
+
+- 없음. 배포하지 않음.
+
+---
+
+## CH-20261227-003 — 학회 GitHub 링크 및 홈·소개 신호 반복
+
+- 시작: 2026-12-27 15:42 KST
+- 종료: 2026-12-27 15:45 KST
+- 상태: 완료
+
+### 사용자 명령
+
+> https://github.com/AWS-Student-Builder-Group-at-Sogang 학회 깃허브 인데 적절한 위치에 넣어줘. 그리고 홈 화면이나 학화 소개란의 애니메이션 계속 지속되도록 해줘. 멈추지 않도록
+
+### 추가 지시
+
+- 없음
+
+### 명세 근거
+
+- docs/Requirements-Specification.md R-01·10, AT-05, docs/Functional-Specification.md 공식 링크 및 기술 아카이브 디자인
+
+### 수행 내용
+
+- 소개 Contact 아래 기존 공식 커뮤니티 영역에 GitHub 버튼을 표시했다.
+- 홈 네트워크·클라우드와 소개 학습 과정 신호를 무한 반복하고 모바일 세로 연결선도 지원했다. 동작 줄이기 설정은 유지했다.
+
+### 결과물
+
+| 파일 또는 대상 | 변경 내용 |
+| --- | --- |
+| content/site.json | 학회 GitHub 주소 등록 |
+| app/globals.css, app/(public)/about/about.module.css | 신호 반복 및 스크롤 의존 제거 |
+| docs/Requirements-Specification.md, docs/Functional-Specification.md, docs/Design-Guide.md | 공식 링크 및 반복 기준 반영 |
+
+### 검증
+
+| 명령 또는 확인 방법 | 결과 |
+| --- | --- |
+| npm run build, npm run typecheck, npm test, npm run lint -- --ignore-pattern '.agents/**', git diff --check | 통과, 단위 9개 성공 |
+| Playwright 360·1440px | GitHub 버튼과 주소, 가로 넘침 없음, 재생 시점 11~13.4초 신호 이동 및 동작 줄이기 정지 확인 |
+| npm run test:e2e | 3200 포트 점유 및 대체 포트 외부 요청 판정으로 초기 실패. 기존 서버 6개 HTML이 out과 일치함을 확인하고 임시 설정으로 3200 서버 재사용, 6개 통과 |
+
+### 남은 작업 및 주의사항
+
+- 없음. 배포하지 않음.
+
+---
+
+## CH-20261227-004 — 정규 세션 연결 신호 개선
+
+- 시작: 2026-12-27 15:49 KST
+- 종료: 2026-12-27 15:51 KST
+- 상태: 완료
+
+### 사용자 명령
+
+> 학회 소개 정규 세션 파트에 애니메이션이 너무 딱딱 끊기는데? 그리고 좀 이상해. 좀 손 좀 봐바
+
+### 추가 지시
+
+- 없음
+
+### 명세 근거
+
+- docs/Requirements-Specification.md R-10, AT-05 및 docs/Functional-Specification.md 소개 학습 과정, docs/Design-Guide.md §9
+
+### 수행 내용
+
+- 이동 중 폭이 줄어들던 신호를 일정한 크기의 원형 점과 짧은 그라데이션 잔상으로 변경했다. 가속·감속을 적용하고 두 신호의 전환을 0.432초 겹쳤다.
+- 기존 3.6초 반복 및 동작 줄이기 설정 유지. 명세 변경 없음.
+
+### 결과물
+
+| 파일 또는 대상 | 변경 내용 |
+| --- | --- |
+| app/(public)/about/about.module.css | 정규 세션 가로·세로 신호 이동 및 전환 개선 |
+
+### 검증
+
+| 명령 또는 확인 방법 | 결과 |
+| --- | --- |
+| npm run build, npm run typecheck, npm run lint -- --ignore-pattern '.agents/**', npm test, git diff --check | 통과, 단위 테스트 9개 성공 |
+| Playwright 360·900·901·1440px | 반복 중 한 주기를 16ms 간격으로 검사해 두 신호가 동시에 사라지는 구간 없음 확인. 가로 넘침 없음, 동작 줄이기 적용 확인. 360·1440px 캡처 검토 |
+
+### 남은 작업 및 주의사항
+
+- 없음. 배포하지 않음.

@@ -224,21 +224,12 @@ export default function AboutPage() {
         </div>
         <div>
           <ul className={styles.list}>
-            <li>
-              <a href="https://skillbuilder.aws/">AWS Skill Builder</a>를 활용한
-              체계적인 클라우드 학습
-            </li>
+            <li>AWS Skill Builder를 활용한 체계적인 클라우드 학습</li>
             <li>
               <a href="https://builder.aws.com/">AWS Builder Center</a>를 통한
               기술 콘텐츠 탐색 및 지식 공유
             </li>
-            <li>
-              AWS 학생 인증 및{" "}
-              <a href="https://builder.aws.com/student-rewards">
-                리워드 프로그램
-              </a>{" "}
-              참여
-            </li>
+            <li>AWS 학생 인증 및 리워드 프로그램 참여</li>
             <li>클라우드 실습 및 자격증 준비 기회</li>
             <li>다른 대학 및 글로벌 AWS 커뮤니티와의 교류</li>
           </ul>

@@ -14,13 +14,6 @@
   font-display: swap;
 }
 
-@font-face {
-  font-family: "Mona12";
-  src: url("./fonts/Mona12.woff2") format("woff2");
-  font-weight: 400;
-  font-display: swap;
-}
-
 :root {
   --color-accent: #c41e3a;
   --color-accent-hover: #a0182f;
@@ -64,7 +57,6 @@
   --section-gap: clamp(40px, 4vw, 64px);
   --columns: repeat(2, minmax(0, 1fr));
   --font-heading: "LevelUp", var(--font-sans);
-  --font-technical: "Mona12", var(--font-mono);
   --ease-ui: cubic-bezier(0.2, 0, 0, 1);
 }
 @theme inline {
@@ -164,7 +156,7 @@ summary:hover,
 time,
 .toc-sticky > p,
 .code-toolbar {
-  font: 400 14px/1.5 var(--font-technical);
+  font: 500 14px/1.5 var(--font-sans);
   font-variant-numeric: tabular-nums;
 }
 .eyebrow,
@@ -303,7 +295,7 @@ button:disabled {
     center / contain no-repeat;
 }
 .brand strong {
-  font: 400 22px/1.1 var(--font-technical);
+  font: 800 22px/1.1 var(--font-sans);
 }
 .brand-caption {
   font: 500 12px/1.2 var(--font-sans);
@@ -415,7 +407,7 @@ body:has(.home-hero) {
 }
 @media (prefers-reduced-motion: no-preference) {
   .network-signal {
-    animation: network-flow 5s linear;
+    animation: network-flow 5s linear infinite;
   }
   .hero-network:last-child .network-signal {
     animation-direction: reverse;
@@ -453,7 +445,7 @@ body:has(.home-hero) {
   width: 100%;
 }
 .cloud-graphic figcaption {
-  font: 400 clamp(12px, 1vw, 16px)/1.4 var(--font-technical);
+  font: 600 clamp(12px, 1vw, 16px)/1.4 var(--font-sans);
   display: flex;
   align-items: center;
   gap: var(--space-4);
@@ -521,7 +513,7 @@ figcaption span:last-child {
   width: min(100%, 520px);
   justify-self: center;
   color: var(--color-accent);
-  font-family: var(--font-technical);
+  font-weight: 600;
 }
 .resource-labels {
   font-size: 16px;
@@ -545,23 +537,10 @@ figcaption span:last-child {
 }
 @media (prefers-reduced-motion: no-preference) {
   .data-packet {
-    animation: transmit 2.2s linear 2;
+    animation: transmit 2.2s linear infinite;
   }
   .cloud-resources g:nth-child(even) > .data-packet {
     animation-direction: reverse;
-  }
-}
-/* On small screens the diagram starts below the fold. */
-@supports (animation-timeline: view()) {
-  @media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
-    .cloud-resources {
-      view-timeline-name: --cloud;
-    }
-    .data-packet {
-      animation-duration: auto;
-      animation-timeline: --cloud;
-      animation-range: entry 0% exit 60%;
-    }
   }
 }
 .community-activities section + section {
@@ -583,7 +562,7 @@ figcaption span:last-child {
   padding-top: var(--space-4);
 }
 .technology dt {
-  font: 400 17px/1.45 var(--font-technical);
+  font: 700 18px/1.45 var(--font-sans);
 }
 .technology dd {
   margin-top: var(--space-2);
