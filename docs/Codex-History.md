@@ -3514,3 +3514,41 @@ PGlite에서는 두 실제 마이그레이션과 RLS를 실행했다. 서버 액
 ### 남은 작업 및 주의사항
 
 - 로컬 빌드 반영, 미배포.
+
+---
+
+## CH-20261227-025 — 저장소 이름 변경 관련 하드코딩 점검
+
+- 시작: 2026-12-27 17:42 KST
+- 종료: 2026-12-27 17:42 KST
+- 상태: 완료
+
+### 사용자 명령
+
+> 레포지토리 이름 website로 바꿨는데 혹시 기존 aws-student-builder-group-at-sogang.github.io 이 레포지토리명으로 뭐 하드코딩 되어 있던 곳 없지?
+
+### 추가 지시
+
+- 없음
+
+### 명세 근거
+
+- docs/Requirements-Specification.md R-04, docs/Functional-Specification.md 정적 운영과 GitHub Pages 경로
+
+### 수행 내용
+
+- 저장소명과 이전 경로를 검색하고 원격 저장소, Pages 워크플로, Next.js 경로 설정을 확인했다. README 51·57행에 과거 프로젝트 경로가 남아 있다.
+
+### 결과물
+
+- 코드 변경 없음. 점검 요청으로 기존 문서와 설정은 유지했다.
+
+### 검증
+
+| 확인 방법 | 결과 |
+| --- | --- |
+| git grep, rg, git remote get-url, 설정 파일 대조 | 앱·배포에 이전 이름 고정 없음. origin fetch·push는 website, Pages의 base_path를 빌드에 전달함 |
+
+### 남은 작업 및 주의사항
+
+- README 경로 안내가 오래됨. 원격 Pages 설정과 실배포는 확인하지 않았다.
