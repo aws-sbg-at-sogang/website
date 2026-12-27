@@ -96,7 +96,7 @@ AWS Student Builder Group at Sogang University의 정체성을 반영하면서 �
 ### 3.2 시각적 표현
 
 - Canvas와 Ink를 기반으로 전체적인 화면을 구성한다.
-- Cardinal Red를 제한적으로 사용하여 브랜드를 강조한다.
+- Rose를 제한적으로 사용하여 브랜드를 강조한다.
 - 타이포그래피의 크기, 굵기 및 배치로 시각적 계층을 형성한다.
 - 카드보다는 이미지, 타이포그래피, 구분선 및 여백을 적극적으로 활용한다.
 - 콘텐츠의 중요도에 따라 요소의 크기와 배치에 차이를 둔다.
@@ -108,31 +108,32 @@ AWS Student Builder Group at Sogang University의 정체성을 반영하면서 �
 
 | 명칭 | HEX Code | 사용 위치 및 용도 |
 | --- | --- | --- |
-| Cardinal | #C41E3A | 브랜드 포인트, 주요 버튼, 강조 텍스트, 활성 상태 |
-| Ink | #191919 | 기본 텍스트, 제목, 주요 그래픽 |
-| Canvas | #F5F5F3 | 전체 웹사이트 배경 |
+| Rose | #BD234B | ASBG SOGANG 워드마크, 강조 텍스트, 링크, 활성 메뉴와 밑줄, 현재 목차와 표시선 |
+| Rose Pink | #E84C7F | 헤더 로고 외 아이콘, Cloud 그림, 이동 신호, 장식용 표시 |
+| Blush | #FFADC0 | 주요 버튼 배경 |
+| Ink | #211D1E | 기본 텍스트, 제목, 주요 버튼 글자 |
+| Canvas | #FFFDFC | 전체 웹사이트 배경 |
 | Surface | #FFFFFF | 콘텐츠 영역, 입력 요소, 개별 컴포넌트 |
-| Border | #E5E5E0 | 테두리, 구분선 |
+| Border | #ECE3E4 | 테두리, 구분선 |
 
 ### 4.2 보조 컬러
 
 | 명칭 | HEX Code | 사용 위치 및 용도 |
 | --- | --- | --- |
-| Warm Off-White | #F8F1EC | 홈 Hero 전용 배경 |
-| Deep Cardinal | #A0182F | 주요 버튼의 Hover 및 Active 상태 |
-| Secondary Text | #666666 | 날짜, 캡션, 부제목 및 보조 정보 |
-| Control Border | #85857F | 입력 요소 등 식별이 필요한 컨트롤 경계 |
+| Petal White | #FFF4F5 | 홈 Hero 및 학회 소개 첫 영역 배경 |
+| Secondary Text | #625C5E | 날짜, 캡션, 부제목 및 보조 정보 |
+| Control Border | #897E80 | 입력 요소 등 식별이 필요한 컨트롤 경계 |
 | Error | #A0182F | 오류 메시지 및 오류 아이콘 |
 | Success | #28633E | 저장 완료 및 성공 상태 |
-| Focus Ring | #C41E3A | 키보드 포커스 |
+| Focus Ring | #BD234B | 키보드 포커스 |
 
 ### 4.3 사용 규칙
 
-- Cardinal Red를 ASBG의 핵심 브랜드 컬러로 유지한다.
+- 헤더는 docs의 AWS PNG를 색상 변경 없이 사용한다. SVG로 그린 ASBG SOGANG도 글자로 취급해 강조 글자와 같은 Rose를 사용한다. 글자에 붙는 밑줄과 목차의 현재 위치 표시선은 글자색을 따른다. 그림, 아이콘, 이동 신호는 Rose Pink로 통일한다. 구름 중앙의 Cloud 글자는 Surface로 표시한다.
 - 화면 대부분은 Canvas, Surface 및 Ink로 구성한다.
-- Cardinal Red는 브랜드 요소, 주요 행동 및 현재 위치에 집중적으로 사용한다.
-- 넓은 영역을 불필요하게 빨간색으로 채우지 않는다.
-- 모든 링크, 아이콘 및 배지를 빨간색으로 만들지 않는다.
+- Rose는 브랜드 요소, 주요 행동 및 현재 위치에 집중적으로 사용한다.
+- 넓은 영역을 불필요하게 강조색으로 채우지 않는다.
+- 모든 링크, 아이콘 및 배지를 강조색으로 만들지 않는다.
 - 제목의 일부를 색상으로 강조하는 표현은 디자인상 필요한 경우에만 제한적으로 허용한다.
 - AWS Orange는 필요한 AWS 브랜드 요소에 한하여 제한적으로 사용한다.
 - 의미 없이 여러 색상의 배지와 배경을 추가하지 않는다.
@@ -156,22 +157,23 @@ AWS Student Builder Group at Sogang University의 정체성을 반영하면서 �
 
 ~~~css
 :root {
-  --color-accent: #c41e3a;
-  --color-accent-hover: #a0182f;
+  --color-accent: #bd234b;
+  --color-graphic: #e84c7f;
+  --color-primary: #ffadc0;
 
-  --color-background: #f5f5f3;
-  --color-hero: #f8f1ec;
+  --color-background: #fffdfc;
+  --color-hero: #fff4f5;
   --color-surface: #ffffff;
 
-  --color-border: #e5e5e0;
-  --color-control-border: #85857f;
+  --color-border: #ece3e4;
+  --color-control-border: #897e80;
 
-  --color-text: #191919;
-  --color-text-secondary: #666666;
+  --color-text: #211d1e;
+  --color-text-secondary: #625c5e;
 
   --color-error: #a0182f;
   --color-success: #28633e;
-  --color-focus: #c41e3a;
+  --color-focus: var(--color-accent);
 
   --radius-sm: 4px;
   --radius-control: 6px;
@@ -307,10 +309,10 @@ AWS Student Builder Group at Sogang University의 정체성을 반영하면서 �
 
 #### 홈
 
-- Hero만 화면 전체 폭에 Warm Off-White(`--color-hero`)를 적용한다. 헤더와 다음 섹션은 Canvas를 유지한다.
-- 1024px 이상에서 헤더 76px을 제외한 화면 높이의 88%를 최소 높이로 한다. 768px 이상은 왼쪽 소개와 오른쪽 픽셀 그래픽 두 열을 유지하고, 더 좁은 화면은 콘텐츠 높이에 맞춘 단일 열로 전환한다.
+- 홈 Hero와 학회 소개 첫 영역은 화면 전체 폭에 Petal White(`--color-hero`)를 적용한다. 헤더와 다음 섹션은 Canvas를 유지한다.
+- 1024px 이상에서 헤더 76px을 제외한 화면 높이의 88%를 최소 높이로 한다. 768px 이상은 왼쪽 소개와 오른쪽 픽셀 그래픽 두 열을 유지하고, 더 좁은 화면은 단일 열로 전환해 픽셀 그래픽을 소개 문구 위에 중앙 정렬하고 콘텐츠 폭의 86%(최대 380px)로 표시한다. 모바일 Hero의 텍스트와 버튼 묶음은 같은 중심선에 정렬한다.
 - Hero 제목은 ‘함께 배우고 만드는’과 ‘클라우드의 경험’을 두 줄로 나누고 행간 1.22를 적용한다. 소개 문구와 두 링크, 그래픽 아래 LEARN · BUILD · SHARE는 SUIT를 사용한다.
-- 오른쪽 위와 왼쪽 아래에 가는 Cardinal 연결선과 작은 노드를 두고, 제목과 버튼에 가까워질수록 마스크로 흐리게 한다. 장식 SVG는 보조 기술과 포인터 입력에서 제외한다.
+- 오른쪽 위와 왼쪽 아래에 가는 Rose Pink 연결선과 작은 노드를 두고, 제목과 버튼에 가까워질수록 마스크로 흐리게 한다. 장식 SVG는 보조 기술과 포인터 입력에서 제외한다.
 - 아래에는 AWS 클라우드, ASBG 활동, 기술 분야, Contact를 순서대로 배치한다.
 
 #### 학회 소개
@@ -373,9 +375,9 @@ AWS Student Builder Group at Sogang University의 정체성을 반영하면서 �
 
 Primary:
 
-- Cardinal Red 배경
-- Surface 텍스트
-- Hover 시 Deep Cardinal 배경
+- 홈 ‘활동 기록 보기’와 같은 Blush 배경을 사용한다.
+- Ink 텍스트
+- Hover 시 Ink 테두리
 - 한 작업 영역에서 가장 중요한 행동에 사용
 
 Secondary:
@@ -426,8 +428,8 @@ Text:
 - 기존 메뉴, 경로 및 링크를 유지한다.
 - 사이트의 주요 탐색 기능이 명확하게 드러나도록 구성한다.
 - 현재 위치는 색상, 굵기 또는 밑줄 등으로 표시한다.
-- 브랜드 요소와 메뉴의 크기 및 정렬을 일관되게 유지한다.
-- 모바일 탐색 기능도 정상적으로 동작해야 한다.
+- 헤더의 ASBG SOGANG과 AWS Student Builder Group은 각각 한 줄로 표시하고 두 줄의 가로 길이를 맞춘다.
+- 768px 미만에서는 헤더 오른쪽의 44px 세 줄 버튼으로 드롭다운을 연다. 펼침 상태와 닫기 동작을 표시하고 각 링크의 터치 높이는 48px 이상으로 한다.
 - 디자인을 이유로 기존 메뉴를 제거하지 않는다.
 - Footer에는 실제로 필요한 링크와 정보를 중심으로 구성한다.
 
@@ -613,7 +615,7 @@ Text:
 
 - 레퍼런스의 디자인 언어가 반영되면서도 ASBG만의 독창적인 디자인을 갖추었는가?
 - 지정된 컬러 팔레트가 모든 페이지에서 일관되게 사용되는가?
-- Cardinal Red가 핵심 브랜드 요소와 주요 행동에 집중되어 있는가?
+- Rose가 핵심 브랜드 요소와 주요 행동에 집중되어 있는가?
 - 화면의 가로 공간을 효율적으로 활용하고 있는가?
 - 콘텐츠가 지나치게 왼쪽으로 치우치거나 좁은 영역에 갇혀 있지 않은가?
 - 여백, 정렬, 타이포그래피 및 콘텐츠 배치가 자연스러운가?

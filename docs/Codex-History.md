@@ -2668,3 +2668,849 @@ PGlite에서는 두 실제 마이그레이션과 RLS를 실행했다. 서버 액
 ### 남은 작업 및 주의사항
 
 - 없음. 배포하지 않음.
+
+---
+
+## CH-20261227-005 — 정규 세션에 학회 아이콘 사용 검토
+
+- 시작: 2026-12-27 16:29 KST
+- 종료: 2026-12-27 16:30 KST
+- 상태: 완료
+
+### 사용자 명령
+
+> 이거 docs의 png 파일의 분홍색 아이콘으로 수정하면 좀 어색하려나
+
+### 추가 지시
+
+- 없음
+
+### 명세 근거
+
+- docs/Requirements-Specification.md R-10, docs/Functional-Specification.md 소개 학습 과정
+
+### 수행 내용
+
+- 정규 세션 이동 신호를 기준으로 원본 분홍색과 헤더 강조색을 비교했다. 주위 아이콘과 어울리는 강조색을 추천했다.
+
+### 결과물
+
+- 코드 변경 없음. 임시 비교 시안 /tmp/asbg-session-comparison.png 생성.
+
+### 검증
+
+| 확인 방법 | 결과 |
+| --- | --- |
+| PNG 픽셀 및 Playwright 정적 시안 비교 | 원본 #FF57E9, 기존 점과 22px 아이콘 두 색상 확인 |
+
+### 남은 작업 및 주의사항
+
+- 디자인 검토만 진행. 실제 애니메이션 변경 없음.
+
+---
+
+## CH-20261227-006 — AWS 원본 아이콘과 어울리는 색상 검토
+
+- 시작: 2026-12-27 16:32 KST
+- 종료: 2026-12-27 16:35 KST
+- 상태: 완료
+
+### 사용자 명령
+
+> 음 근데 AWS에서 쓰라고 제공해준 아이콘은 사실 저거라서... 붉은색이 없더라고. 저거랑 적당히 어울릴 만한 톤으로 전반적인 색채 수정하면 어때? 근데 너무 막 핑크핑크 보다는 지금 정도의 톤에서 적당히 어울릴 정도로만
+
+### 추가 지시
+
+- 한 번 적용은 해봐. npm start로 dev 버전으로 한 번 보고 마음에 안 들면 롤백할게
+
+### 명세 근거
+
+- docs/Requirements-Specification.md R-10 및 docs/Functional-Specification.md 기술 아카이브 디자인, docs/Design-Guide.md 팔레트
+
+### 수행 내용
+
+- 시안 비교 후 추가 지시에 따라 AWS 원본 분홍색을 헤더와 정규 세션 신호에 적용하고 공통 강조색은 베리색, 바탕은 중립색으로 조정했다.
+- npm start 실행 시 3200 포트가 사용 중이었다. 기존 서버의 HTML 6개가 새 빌드와 일치하여 해당 서버를 유지했다.
+
+### 결과물
+
+| 파일 또는 대상 | 변경 내용 |
+| --- | --- |
+| app/globals.css, app/(public)/about/about.module.css | 색상 토큰과 원본 아이콘 적용 |
+| docs/Design-Guide.md, docs/Requirements-Specification.md, docs/Functional-Specification.md | 색상 기준 갱신 |
+
+### 검증
+
+| 확인 방법 | 결과 |
+| --- | --- |
+| npm run build, npm run typecheck, npm run lint -- --ignore-pattern '.agents/**', npm test, npm run test:e2e -- --config=/tmp/asbg27-003.cjs | 통과. 단위 9개, E2E 6개 |
+| Playwright 360·1440px | 홈·소개·목록 색상 및 PNG 로딩, 가로 넘침 없음, 소개 신호 2개 반복 확인 |
+| git diff --check, git apply --check /tmp/asbg-006-rollback.patch | 공백 및 이력 제외 변경분의 역패치 적용 가능 여부 확인 |
+
+### 남은 작업 및 주의사항
+
+- 미리보기용 로컬 변경이며 커밋·배포하지 않았다. 역패치는 임시 파일이다.
+
+---
+
+## CH-20261227-007 — 원본 아이콘과 어울리는 저채도 파스텔 조정
+
+- 시작: 2026-12-27 16:37 KST
+- 종료: 2026-12-27 16:39 KST
+- 상태: 완료
+
+### 사용자 명령
+
+> 아 좀 안 어울리는데... 톤 자체가 비슷해진건 알겠는데 핑크 아이콘이 밝아서 안 어울려. 이런 식의 색채말고 적당히 밝은 톤을 유지하면서도 튀지 않도록 해봐. 파스텔 톤 좀 탁하게? 이런식이면 잘 어울리지 않을까
+
+### 추가 지시
+
+- 없음
+
+### 명세 근거
+
+- docs/Requirements-Specification.md R-10, docs/Functional-Specification.md 기술 아카이브 디자인 및 docs/Design-Guide.md §4
+
+### 수행 내용
+
+- 밝은 저채도 파스텔 요청에 따라 워드마크·세션 그림과 버튼 배경, 링크 색상을 구분했다. AWS 아이콘 원색을 유지하고 헤더 30px(모바일 28px), 이동 신호 18px로 줄였다.
+- 기존 로컬 서버에 새 빌드를 반영하고 직전 베리색 상태로 되돌릴 임시 패치를 저장했다.
+
+### 결과물
+
+| 파일 또는 대상 | 변경 내용 |
+| --- | --- |
+| app/globals.css, app/(public)/about/about.module.css | 모브·라일락 팔레트와 원본 아이콘 크기 |
+| docs/Design-Guide.md, docs/Requirements-Specification.md, docs/Functional-Specification.md | 색상 기준 및 토큰 예시 갱신 |
+
+### 검증
+
+| 확인 방법 | 결과 |
+| --- | --- |
+| npm run build, npm run typecheck, npm run lint -- --ignore-pattern '.agents/**', npm test, npm run test:e2e -- --config=/tmp/asbg27-003.cjs | 통과. 단위 9개, E2E 6개 |
+| HTML 비교 및 Playwright 360·1440px | 기존 서버 6개 경로와 빌드 일치. 홈·소개·목록 원본 아이콘 로딩 및 가로 넘침 없음. 소개 신호 반복 확인 |
+| 대비 계산, git diff --check, git apply --check /tmp/asbg-007-rollback.patch | 주요 버튼 글자 대비 9.19 대 1, 호버 7.75 대 1. 공백 및 역패치 확인 통과 |
+
+### 남은 작업 및 주의사항
+
+- 로컬 미리보기만 반영. 커밋·배포하지 않음.
+
+---
+
+## CH-20261227-008 — 공식 Instagram 추가 및 로즈 색상 조정
+
+- 시작: 2026-12-27 16:39 KST
+- 종료: 2026-12-27 16:41 KST
+- 상태: 완료
+
+### 사용자 명령
+
+> 인스타그램 아이디 asbg_sgu 도 적절하게 넣어줘. 그리고 이건 보라색이잖아. 분홍빛으로 해야지. 분홍~기존 붉은 빛 사이에서 적당히 어울리게 다시 수정해줘. 이건 그리고 너무 탁하다. 침침해
+
+### 추가 지시
+
+- 없음
+
+### 명세 근거
+
+- docs/Requirements-Specification.md R-01·10 및 docs/Functional-Specification.md 공식 커뮤니티·기술 아카이브 디자인, docs/Design-Guide.md §4
+
+### 수행 내용
+
+- 소개 공식 커뮤니티에 GitHub와 나란히 Instagram @asbg_sgu를 추가했다. 사용자 요청에 따라 기존 모브와 라일락을 로즈 핑크와 밝은 분홍으로 교체하고 원본 아이콘은 유지했다.
+
+### 결과물
+
+| 파일 또는 대상 | 변경 내용 |
+| --- | --- |
+| content/site.json | 공식 Instagram 링크 |
+| app/globals.css | 그래픽·버튼·링크·배경·텍스트 색상 |
+| docs/Design-Guide.md, docs/Requirements-Specification.md, docs/Functional-Specification.md | 색상 및 공식 링크 기준 |
+
+### 검증
+
+| 확인 방법 | 결과 |
+| --- | --- |
+| npm run build, npm run typecheck, npm run lint -- --ignore-pattern '.agents/**', npm test, npm run test:e2e -- --config=/tmp/asbg27-003.cjs | 통과. 단위 9개, E2E 6개 |
+| 로컬 HTML 비교, Playwright 360·1440px | 서버 6개 경로 빌드 일치. 홈·소개·목록 색상, 가로 넘침 없음, Instagram 표시와 href 확인 |
+| 대비 계산, git diff --check | 기본 버튼 글자 9.52 대 1, 홈 Hero 링크색 5.57 대 1. 공백 오류 없음 |
+
+### 남은 작업 및 주의사항
+
+- 로컬 미리보기 반영. 외부 Instagram 프로필 접속 및 배포는 하지 않음.
+
+---
+
+## CH-20261227-009 — AWS 분홍색 포인트와 로즈색 조화
+
+- 시작: 2026-12-27 16:42 KST
+- 종료: 2026-12-27 16:44 KST
+- 상태: 완료
+
+### 사용자 명령
+
+> 젤 낫긴 한데 아직도 조금 묘~하다. 저 핑크색 아이콘의 색을 적당히 사용하는게 좋겠어. 너무 이곳저곳 넣거나 너무 큰 곳에 튀게 넣지 말고 저 아이콘이 잘 어우러지도록 잘 섞어봐
+
+### 추가 지시
+
+- 없음
+
+### 명세 근거
+
+- docs/Requirements-Specification.md R-10, docs/Functional-Specification.md 기술 아카이브 디자인, docs/Design-Guide.md §4
+
+### 수행 내용
+
+- 홈 네트워크 및 클라우드의 작은 신호에 AWS 원색을 사용했다. 기존 로즈에 원색을 12% 섞어 워드마크와 세션 그림에 적용하고 메뉴 밑줄은 두 색의 중간색으로 조정했다. 버튼·배경·본문은 유지했다.
+
+### 결과물
+
+| 파일 또는 대상 | 변경 내용 |
+| --- | --- |
+| app/globals.css | 아이콘 색상 토큰, 그래픽 혼합색, 메뉴 밑줄과 신호 |
+| docs/Design-Guide.md, docs/Functional-Specification.md | 사용 위치 및 혼합 기준 반영 |
+
+### 검증
+
+| 확인 방법 | 결과 |
+| --- | --- |
+| npm run build, npm run typecheck, npm run lint -- --ignore-pattern '.agents/**', npm test, Prettier | 빌드·타입·린트·단위 9개 및 공통 CSS 서식 통과 |
+| Playwright 360·1440px | 정적 서버 6경로 빌드 일치, 계산된 색상과 버튼색 유지, 가로 넘침 없음 확인 |
+| npm run test:e2e -- --config=/tmp/asbg27-003.cjs, git diff --check | E2E 6개 및 공백 검사 통과 |
+
+### 남은 작업 및 주의사항
+
+- 로컬 미리보기만 반영했다. 커밋·배포하지 않았다.
+
+---
+
+## CH-20261227-010 — 정규 세션 문서 아이콘 색으로 그래픽 통일
+
+- 시작: 2026-12-27 16:55 KST
+- 종료: 2026-12-27 16:57 KST
+- 상태: 완료
+
+### 사용자 명령
+
+> 홈 메인 ASBG SOGANG 큰 hero 섹션의 도트 글자는 그 아래 Cloud 그림이랑 동일한 색으로 맞춰줘. 그림의 애니메이션 점도 그림이랑 같도록 하고. 이거 말고 내가 발견하지 못한 곳도 다 색 통일해줘. 내가 말한 아이콘의 분홍색은 걍 쓰지 말고 학회 소개에서 정규 세션의 문서 같은 도트 그림에 사용된 컬러로 다 하는걸로 하자. 그 컬러로 hero 섹션 도트나 그 아래 그림이나 그런거 다 해줘. 아이콘 핑크 걍 쓰지 말자.
+
+### 추가 지시
+
+- 없음
+
+### 명세 근거
+
+- docs/Requirements-Specification.md R-10, docs/Functional-Specification.md 기술 아카이브 디자인, docs/Design-Guide.md §4
+
+### 수행 내용
+
+- 기존 문서 SVG의 표시색을 #E84C7F로 고정하고 원본 핑크 혼합 및 별도 신호 색상 지정을 제거했다. 헤더와 정규 세션 PNG는 마스크로만 사용한다.
+- 워드마크, Cloud와 신호, Hero 네트워크, 메뉴 밑줄, 연락처 아이콘, 타임라인 및 목록 표시에 공통 그래픽 색상을 적용했다. 본문과 링크의 가독성 및 기존 배경·버튼색은 유지했다.
+
+### 결과물
+
+| 파일 또는 대상 | 변경 내용 |
+| --- | --- |
+| app/globals.css, app/(public)/about/about.module.css | 그래픽 색상 통일과 아이콘 마스크 |
+| docs/Design-Guide.md, docs/Functional-Specification.md, docs/Requirements-Specification.md | 원본 핑크 사용 규칙을 최신 지시로 교체 |
+
+### 검증
+
+| 확인 방법 | 결과 |
+| --- | --- |
+| npm run build, npm run typecheck, npm run lint -- --ignore-pattern '.agents/**', npm test | 통과, 단위 테스트 9개 |
+| Playwright 360·1440px | 홈 8개·소개 5개 속성에서 RGB(232, 76, 127) 일치. 아이콘 마스크·가로 넘침 없음 확인, 기존 서버 6개 HTML과 빌드 일치 |
+| npm run test:e2e -- --config=/tmp/asbg27-003.cjs 및 git diff --check | E2E 6개 및 공백 검사 통과 |
+
+### 남은 작업 및 주의사항
+
+- 로컬 미리보기만 반영했다. 커밋·배포하지 않았다.
+
+---
+
+## CH-20261227-011 — 헤더 아이콘 원본 복원
+
+- 시작: 2026-12-27 16:58 KST
+- 종료: 2026-12-27 16:59 KST
+- 상태: 완료
+
+### 사용자 명령
+
+> ㅇㄴ 헤더바에 아이콘도 바꿨어? 그건 docs png 그대로 써
+
+### 추가 지시
+
+- 없음
+
+### 명세 근거
+
+- docs/Requirements-Specification.md R-10, docs/Functional-Specification.md 공통 헤더, docs/Design-Guide.md §4
+
+### 수행 내용
+
+- 사용자 지시에 따라 헤더만 마스크를 해제하고 기존 크기에 원본 PNG를 복원했다.
+
+### 결과물
+
+| 파일 또는 대상 | 변경 내용 |
+| --- | --- |
+| app/globals.css | 헤더 배경 이미지 복원 |
+| docs/Design-Guide.md, docs/Functional-Specification.md, docs/Requirements-Specification.md | 헤더 원본 사용 명시 |
+
+### 검증
+
+| 확인 방법 | 결과 |
+| --- | --- |
+| npm run build, Prettier 및 git diff --check | 통과 |
+| Playwright 360·1440px | 헤더 마스크 없음, 서버 PNG와 docs 원본 바이트 일치, 정규 세션 신호 #E84C7F 유지 |
+
+### 남은 작업 및 주의사항
+
+- 로컬 반영, 미배포.
+
+---
+
+## CH-20261227-012 — 강조 글자와 그래픽 색상 역할 통일
+
+- 시작: 2026-12-27 17:02 KST
+- 종료: 2026-12-27 17:03 KST
+- 상태: 완료
+
+### 사용자 명령
+
+> 색 통일 안 되는 부분 다 찾아. 좀 옅은 핑크랑 어두운 핑크? 붉은색? 뭐 다 섞인 것 같아. 좀 어두운? 진한 색은 hero 바 대형 글자 ASBG SOGANG에 적용하내비게이션 바 글자도 줄이랑 글자랑 색 안 맞으니까 이상해서 그것도 색 통일해. 전반적으로 색 써야 하는 글자는 진한 색, 아이콘이나 그림은 분홍빛 색 쓰는걸로
+
+### 추가 지시
+
+- 없음
+
+### 명세 근거
+
+- docs/Requirements-Specification.md R-10, docs/Functional-Specification.md 기술 아카이브 디자인, docs/Design-Guide.md §4
+
+### 수행 내용
+
+- 홈 워드마크와 캡션, 강조 링크, 메뉴 및 목차의 현재 위치를 진한 로즈로 통일했다. 표시선은 글자색을 따르게 했다.
+- 별도 연분홍 버튼과 호버 색을 없애고 그래픽과 주요 버튼 배경은 로즈 핑크로 통일했다. Cloud 내부 글자는 대비를 위해 본문색을 사용했다. 헤더 원본 PNG 및 오류·성공 상태색은 유지했다.
+
+### 결과물
+
+| 파일 또는 대상 | 변경 내용 |
+| --- | --- |
+| app/globals.css, app/(public)/about/about.module.css, components/cloud-resources.tsx | 글자·표시선·버튼·그래픽 색상 정리 |
+| docs/Design-Guide.md, docs/Functional-Specification.md, docs/Requirements-Specification.md | 최신 색상 역할과 토큰 반영 |
+
+### 검증
+
+| 확인 방법 | 결과 |
+| --- | --- |
+| npm run build, npm run typecheck, npm run lint -- --ignore-pattern '.agents/**', Prettier, npm test, npm run test:e2e -- --config=/tmp/asbg27-003.cjs | 통과. 단위 9개, E2E 6개 |
+| Playwright 360·1440px, git diff --check | 6개 경로 활성 메뉴와 밑줄 일치, 가로 넘침 없음. 홈·소개 글자와 그래픽 색상 및 원본 PNG 바이트 확인. 공백 검사 통과 |
+
+### 남은 작업 및 주의사항
+
+- 로컬 미리보기 반영. 커밋·배포하지 않음.
+
+---
+
+## CH-20261227-013 — 홈 활동 기록 버튼과 Cloud 그림 조정
+
+- 시작: 2026-12-27 17:05 KST
+- 종료: 2026-12-27 17:06 KST
+- 상태: 완료
+
+### 사용자 명령
+
+> 학회 소개 페이지는 이제 좋아. 홈페이지가 문제네. 활동 기록 보기 버튼 더 옅은색으로 바꿔. 그리고 그 아래 애니메이션 된 그림 색 왜 이상하지? 이거 직전 버전으로 그림은 돌려놔.
+
+### 추가 지시
+
+- 없음
+
+### 명세 근거
+
+- docs/Requirements-Specification.md R-10, docs/Functional-Specification.md 홈 Hero 및 클라우드 소개
+
+### 수행 내용
+
+- 홈 활동 기록 보기 버튼에만 이전 연분홍색을 적용했다. 직전 그림과 비교해 유일한 변경인 Cloud 글자색을 흰색으로 복원했다. 학회 소개는 유지했다.
+
+### 결과물
+
+| 파일 또는 대상 | 변경 내용 |
+| --- | --- |
+| app/globals.css, components/cloud-resources.tsx | 홈 버튼 배경 조정, 구름 내부 글자 복원 |
+| docs/Functional-Specification.md, docs/Design-Guide.md | 홈 버튼과 구름 글자색 반영 |
+
+### 검증
+
+| 확인 방법 | 결과 |
+| --- | --- |
+| cmp, npm run build, npm run typecheck, 변경 파일 Prettier 및 컴포넌트 ESLint, git diff --check | 직전 Cloud 컴포넌트와 일치, 검사 통과 |
+| Playwright 360·1440px | 서버와 빌드 6경로 일치, 버튼 배경·흰색 Cloud 글자·애니메이션 확인 |
+
+### 남은 작업 및 주의사항
+
+- 로컬 미리보기 반영. 배포하지 않음.
+
+---
+
+## CH-20261227-014 — Instagram 버튼 문구 변경
+
+- 시작: 2026-12-27 17:11 KST
+- 종료: 2026-12-27 17:11 KST
+- 상태: 완료
+
+### 사용자 명령
+
+> 인스타그램 버튼 INSTAGRAM 으로 바꿔
+
+### 추가 지시
+
+- 없음
+
+### 명세 근거
+
+- docs/Requirements-Specification.md 공식 링크, docs/Functional-Specification.md /about/
+
+### 수행 내용
+
+- 계정 주소를 유지하고 버튼 문구만 INSTAGRAM으로 변경했다. 명세 변경 없음.
+
+### 결과물
+
+| 파일 또는 대상 | 변경 내용 |
+| --- | --- |
+| content/site.json | Instagram 표시명 수정 |
+
+### 검증
+
+| 확인 방법 | 결과 |
+| --- | --- |
+| npm run build, out/about/index.html 검사, git diff --check | 통과. INSTAGRAM 문구와 기존 링크 확인 |
+
+### 남은 작업 및 주의사항
+
+- 없음. 미배포.
+
+---
+
+## CH-20261227-015 — 인스타그램 버튼 문구 변경 위치 설명
+
+- 시작: 2026-12-27 17:12 KST
+- 종료: 2026-12-27 17:12 KST
+- 상태: 완료
+
+### 사용자 명령
+
+> 무슨 코드 바꿔서 한거야?
+
+### 추가 지시
+
+- 없음
+
+### 명세 근거
+
+- docs/Requirements-Specification.md 공식 링크, docs/Functional-Specification.md /about/
+
+### 수행 내용
+
+- CH-20261227-014의 label 한 줄 변경 및 소개 페이지 렌더링 위치를 확인했다.
+
+### 결과물
+
+- 코드 변경 없음
+
+### 검증
+
+| 확인 방법 | 결과 |
+| --- | --- |
+| content/site.json과 소개 페이지 대조 | label 표시 및 URL 분리 확인 |
+
+### 남은 작업 및 주의사항
+
+- 없음
+
+---
+
+## CH-20261227-016 — Instagram 표시명 미반영 확인
+
+- 시작: 2026-12-27 17:13 KST
+- 종료: 2026-12-27 17:14 KST
+- 상태: 완료
+
+### 사용자 명령
+
+> 내가 Instagram으로 변경했는데 왜 반영이 안 되지
+
+### 추가 지시
+
+- 없음
+
+### 명세 근거
+
+- docs/Requirements-Specification.md R-04 및 docs/Functional-Specification.md 정적 운영
+
+### 수행 내용
+
+- 사용자 수정 시점보다 정적 출력이 오래되어 이전 대문자 문구가 남은 것을 확인하고 재빌드했다.
+
+### 결과물
+
+- 코드 변경 없음. 사용자 수정 유지, 로컬 out 갱신.
+
+### 검증
+
+| 확인 방법 | 결과 |
+| --- | --- |
+| npm run build 및 3200 서버 /about/ 응답 | 통과, Instagram 표시 확인 |
+
+### 남은 작업 및 주의사항
+
+- 로컬 반영, 미배포.
+
+---
+
+## CH-20261227-017 — 개발 서버와 정적 서버 속도 비교
+
+- 시작: 2026-12-27 17:16 KST
+- 종료: 2026-12-27 17:17 KST
+- 상태: 완료
+
+### 사용자 명령
+
+> npm run dev로 실행 하니까 왤케 느리지? npm start는 빨랐는데
+
+### 추가 지시
+
+- 없음
+
+### 명세 근거
+
+- docs/Requirements-Specification.md R-04, docs/Functional-Specification.md 정적 운영
+
+### 수행 내용
+
+- next dev --webpack의 경로별 컴파일과 out 정적 파일 제공 방식 차이를 확인했다. 꺼져 있던 3200 서버만 측정 중 임시 실행 후 종료했다.
+
+### 결과물
+
+- 코드 변경 없음
+
+### 검증
+
+| 확인 방법 | 결과 |
+| --- | --- |
+| curl로 홈·소개·세션·Core Team HTML 두 번씩 요청 | 모두 HTTP 200. 개발 서버 1차 183~979ms, 2차 50~103ms, 정적 서버 1~8ms |
+
+### 남은 작업 및 주의사항
+
+- 이미 실행 중인 개발 서버에서 측정한 HTML 응답 시간이며 브라우저 전체 로딩 시간은 포함하지 않았다.
+
+---
+
+## CH-20261227-018 — 진한 분홍 버튼을 활동 기록 보기 색으로 통일
+
+- 시작: 2026-12-27 17:19 KST
+- 종료: 2026-12-27 17:20 KST
+- 상태: 완료
+
+### 사용자 명령
+
+> 여기 있는 버튼 다 활동 기록 보기 같은 식으로 바꿔줘. 아 흰색 버튼 빼고 진한 분홍색 적용되어 있는 버튼만
+
+### 추가 지시
+
+- 없음
+
+### 명세 근거
+
+- docs/Requirements-Specification.md R-10, docs/Functional-Specification.md 주요 버튼, docs/Design-Guide.md §8.2
+
+### 수행 내용
+
+- 진한 분홍색 기본 버튼을 활동 기록 보기와 같은 #FFADC0으로 통일하고 홈 한정 규칙을 제거했다. 흰색·테두리형·비활성 버튼은 유지했다.
+
+### 결과물
+
+| 파일 또는 대상 | 변경 내용 |
+| --- | --- |
+| app/globals.css | 공통 기본 버튼 배경색 |
+| docs/Design-Guide.md, docs/Functional-Specification.md | 주요 버튼 색상 기준 |
+
+### 검증
+
+| 확인 방법 | 결과 |
+| --- | --- |
+| npm run build, 공통 CSS Prettier, git diff --check | 통과 |
+| Playwright 360·1440px | 홈·소개·관리 기본 및 보조 버튼 배경, 홈 보조 버튼 흰색 호버와 관리 버튼 비활성 스타일 유지 확인 |
+
+### 남은 작업 및 주의사항
+
+- 로컬 빌드만 반영. 배포하지 않음.
+
+---
+
+## CH-20261227-019 — 푸터 사이트 도구 바깥 클릭 시 닫기
+
+- 시작: 2026-12-27 17:22 KST
+- 종료: 2026-12-27 17:23 KST
+- 상태: 완료
+
+### 사용자 명령
+
+> 기록 업로드 수정 삭제 버튼 ... 이거 누르면 나오잖아. 없어지는건 걍 아무 곳이 누르면 없어지는 형태로 해줘. ... 다시 안 누르면 계속 남아있는게 싫어
+
+### 추가 지시
+
+- 없음
+
+### 명세 근거
+
+- docs/Requirements-Specification.md R-08, AT-05, docs/Functional-Specification.md 푸터 사이트 도구
+
+### 수행 내용
+
+- 푸터 사이트 도구만 클라이언트 컴포넌트로 분리했다. 메뉴 바깥 클릭과 탭, 관리 링크 선택 시 닫히도록 하고 기존 토글과 링크 이동을 유지했다.
+
+### 결과물
+
+| 파일 또는 대상 | 변경 내용 |
+| --- | --- |
+| app/layout.tsx, components/footer-tools.tsx | 공통 푸터 닫기 동작 |
+| docs/Functional-Specification.md | 외부 클릭 및 링크 선택 동작 명시 |
+| tests/e2e/static.spec.ts | 데스크톱 및 모바일 회귀 테스트 2개 추가 |
+
+### 검증
+
+| 확인 방법 | 결과 |
+| --- | --- |
+| npm run build, npm run typecheck, npm run lint -- --ignore-pattern '.agents/**', npm test | 통과. 단위 9개 성공 |
+| npm run test:e2e -- --config=/tmp/asbg27-003.cjs, git diff --check | E2E 8개 및 공백 검사 통과 |
+
+### 남은 작업 및 주의사항
+
+- 로컬 반영. 배포하지 않음.
+
+---
+
+## CH-20261227-020 — 소개 첫 영역에 홈 Hero 배경 적용
+
+- 시작: 2026-12-27 17:25 KST
+- 종료: 2026-12-27 17:26 KST
+- 상태: 완료
+
+### 사용자 명령
+
+> 학회 소개 페이지에 AWS Student
+> Builder Group
+> at Sogang University
+> AWS Student Builder Group at Sogang University는 AWS의 글로벌 대학생 커뮤니티 프로그램을 기반으로 운영되는 서강대학교 학생 주도 기술 커뮤니티입니다.
+>
+> 클라우드 기술을 단순히 사용하는 것을 넘어 기술의 원리를 이해하고, 직접 구현하며, 그 과정에서 얻은 지식과 경험을 함께 나누는 것을 목표로 합니다.
+>
+> 클라우드 인프라를 중심으로 네트워크, 시스템, DevOps, 보안, AI 등 다양한 기술 분야를 탐구하며 함께 성장하는 학습 환경을 만들어갑니다. 여기 파트도 백그라운드 컬러가 있으면 좋겠어. 홈페이지 히어로 섹션 백 컬러랑 똑같이 하면 될 듯
+
+### 추가 지시
+
+- 없음
+
+### 명세 근거
+
+- docs/Requirements-Specification.md R-10, AT-05·08, docs/Functional-Specification.md 기술 아카이브 디자인
+
+### 수행 내용
+
+- 소개 제목과 세 문단 영역에 홈과 같은 배경색 변수를 적용해 화면 양 끝까지 확장했다. 기존 콘텐츠 정렬 및 앞뒤 섹션은 유지했다.
+
+### 결과물
+
+| 파일 또는 대상 | 변경 내용 |
+| --- | --- |
+| app/(public)/about/about.module.css | 소개 첫 영역 배경 |
+| docs/Design-Guide.md, docs/Functional-Specification.md | 배경 적용 범위 갱신 |
+
+### 검증
+
+| 확인 방법 | 결과 |
+| --- | --- |
+| npm run build, CSS Prettier, git diff --check | 통과 |
+| Playwright 및 캡처 픽셀 검사 | 360·390·768·1024·1440·1920px에서 홈 배경색 일치, 양쪽 끝과 앞뒤 영역 색상·정렬 정상, 가로 넘침 없음 |
+
+### 남은 작업 및 주의사항
+
+- 로컬 빌드 반영, 미배포.
+
+---
+
+## CH-20261227-021 — 헤더 ASBG SOGANG 대문자 표기
+
+- 시작: 2026-12-27 17:28 KST
+- 종료: 2026-12-27 17:29 KST
+- 상태: 완료
+
+### 사용자 명령
+
+> 아이콘에 ASBG Sogang 라고 되어 있는 것도 ASBG SOGANG 으로 바꿔줘
+
+### 추가 지시
+
+- 없음
+
+### 명세 근거
+
+- docs/Requirements-Specification.md R-10 및 docs/Functional-Specification.md 공통 헤더
+
+### 수행 내용
+
+- 헤더 아이콘 옆 표기와 홈 링크 접근성 이름을 대문자로 맞췄다. 명세 변경 없음.
+
+### 결과물
+
+| 파일 또는 대상 | 변경 내용 |
+| --- | --- |
+| app/layout.tsx | 헤더 ASBG SOGANG 표기 |
+
+### 검증
+
+| 확인 방법 | 결과 |
+| --- | --- |
+| npm run build, 변경 파일 ESLint, git diff --check | 통과 |
+| Playwright 320·360·768·1440px | 한 줄 표시 및 접근성 이름 확인, 가로 넘침 없음 |
+
+### 남은 작업 및 주의사항
+
+- 로컬 반영, 미배포.
+
+---
+
+## CH-20261227-022 — 헤더 표기 복원
+
+- 시작: 2026-12-27 17:29 KST
+- 종료: 2026-12-27 17:30 KST
+- 상태: 완료
+
+### 사용자 명령
+
+> 아니다 미안... 원래대로 하자...
+
+### 추가 지시
+
+- 없음
+
+### 명세 근거
+
+- docs/Requirements-Specification.md R-10 및 docs/Functional-Specification.md 공통 헤더
+
+### 수행 내용
+
+- CH-20261227-021에서 바꾼 두 표기만 복원했다. 명세 변경 없음.
+
+### 결과물
+
+| 파일 또는 대상 | 변경 내용 |
+| --- | --- |
+| app/layout.tsx | 헤더 표시와 접근성 이름 ASBG Sogang 복원 |
+
+### 검증
+
+| 확인 방법 | 결과 |
+| --- | --- |
+| npm run build, out/index.html 검사, git diff --check | 통과. 두 표기 복원 확인 |
+
+### 남은 작업 및 주의사항
+
+- 로컬 반영, 미배포.
+
+---
+
+## CH-20261227-023 — 모바일 드롭다운 내비게이션과 홈 워드마크 확대
+
+- 시작: 2026-12-27 17:31 KST
+- 종료: 2026-12-27 17:33 KST
+- 상태: 완료
+
+### 사용자 명령
+
+> 모바일 버전에서는 내비게이션 바로 페이지 옮기는거 말고 그거 세줄 버튼? 해서 사이드 펼치는거나 드롭다운으로 바꾸자. 그리고 ASBG SOGANG 도트 그림이 AWS Student Builder Group at Sogang University함께 배우고 만드는클라우드의 경험테크토크에서 나눈 생각을 핸즈온으로 직접 만들고, 세션과 행사에서 쌓은 경험을 함께 기록합니다. 위에 있도록 하고 사이즈도 좀 더 키우고.
+
+### 추가 지시
+
+- 없음
+
+### 명세 근거
+
+- docs/Requirements-Specification.md R-01·10, AT-05·08, docs/Functional-Specification.md 공통 헤더와 Hero
+
+### 수행 내용
+
+- 768px 미만에서 한 줄 헤더의 세 줄 버튼으로 드롭다운을 여닫도록 했다. 링크 선택, 바깥 탭, 초점 이탈, Escape, 화면 폭 전환 시 닫히며 현재 위치를 표시한다.
+- 모바일에서만 워드마크를 소개 문구 위로 올리고 폭을 68%에서 86%(최대 380px)로 확대했다. 데스크톱은 기존 배치를 유지한다.
+
+### 결과물
+
+| 파일 또는 대상 | 변경 내용 |
+| --- | --- |
+| components/navigation.tsx, app/globals.css | 모바일 내비게이션, 홈 그림 순서와 크기 |
+| tests/e2e/static.spec.ts | 모바일 이동, 터치 및 키보드, 레이아웃 회귀 검사 |
+| docs/Design-Guide.md, docs/Functional-Specification.md, docs/Requirements-Specification.md | 모바일 동작 및 표시 기준 |
+
+### 검증
+
+| 확인 방법 | 결과 |
+| --- | --- |
+| npm run build, npm run typecheck, npm run lint -- --ignore-pattern '.agents/**', npm test, npm run test:e2e -- --config=/tmp/asbg27-003.cjs | 통과. 단위 9개, E2E 9개 |
+| Playwright 및 git diff --check | 320·360·390·430·767·768·1024·1440px 그림 위치, 메뉴 및 가로 넘침 없음 확인. 임시 캡처에서 경로 공백 디코딩 보정 후 헤더 PNG 로딩 확인. 공백 검사 통과 |
+
+### 남은 작업 및 주의사항
+
+- 로컬 빌드 반영. 배포하지 않음.
+
+---
+
+## CH-20261227-024 — 헤더 두 줄 너비와 모바일 홈 중앙 정렬
+
+- 시작: 2026-12-27 17:34 KST
+- 종료: 2026-12-27 17:35 KST
+- 상태: 완료
+
+### 사용자 명령
+
+> 헤더 문구 ASBG SOGANG으로 하면서도 그 아래 작은 글자인 AWS Student Builder Group랑 길이 맞도록 못해? 그리고 모바일에서 AWS Student Builder Group at Sogang University
+>
+> 함께 배우고 만드는
+> 클라우드의 경험
+> 테크토크에서 나눈 생각을 핸즈온으로 직접 만들고, 세션과 행사에서 쌓은 경험을 함께 기록합니다.
+>
+> 활동 기록 보기
+> 학회 소개 이 글자 너무 왼쪽으로 치우쳐져 있으니까 중앙 정렬 되도록 하고 싶어.
+
+### 추가 지시
+
+- 없음
+
+### 명세 근거
+
+- docs/Requirements-Specification.md R-10, AT-05·08 및 docs/Functional-Specification.md 공통 헤더·홈 Hero
+
+### 수행 내용
+
+- 헤더와 접근성 이름을 대문자로 바꾸고 자간·양끝 정렬로 학회명과 설명의 폭을 맞췄다. 768px 미만에서만 홈 Hero 영문명과 제목, 소개 문단, 버튼 묶음을 중앙 정렬했다.
+
+### 결과물
+
+| 파일 또는 대상 | 변경 내용 |
+| --- | --- |
+| app/layout.tsx, app/globals.css | 헤더 문구와 두 줄 너비, 모바일 Hero 정렬 |
+| docs/Functional-Specification.md, docs/Design-Guide.md | 헤더 및 모바일 정렬 기준 |
+
+### 검증
+
+| 확인 방법 | 결과 |
+| --- | --- |
+| npm run build, npm run typecheck, 변경 파일 Prettier, 레이아웃 ESLint, git diff --check | 통과 |
+| Playwright 320·360·390·430·767·768·1024·1440px | 헤더 두 줄 폭 일치, 가로 넘침 없음. 모바일 텍스트 세 영역과 버튼 묶음 중심 오차 반올림 0px. 768px 이상 기존 좌우 배치 유지 |
+
+### 남은 작업 및 주의사항
+
+- 로컬 빌드 반영, 미배포.

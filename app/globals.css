@@ -15,22 +15,25 @@
 }
 
 :root {
-  --color-accent: #c41e3a;
-  --color-accent-hover: #a0182f;
+  --program-icon: url("../docs/AWS Student Builder Group_RGB_Program Icon_Mint (1).png");
 
-  --color-background: #f5f5f3;
-  --color-hero: #f8f1ec;
+  --color-accent: #bd234b;
+  --color-graphic: #e84c7f;
+  --color-primary: #ffadc0;
+
+  --color-background: #fffdfc;
+  --color-hero: #fff4f5;
   --color-surface: #ffffff;
 
-  --color-border: #e5e5e0;
-  --color-control-border: #85857f;
+  --color-border: #ece3e4;
+  --color-control-border: #897e80;
 
-  --color-text: #191919;
-  --color-text-secondary: #666666;
+  --color-text: #211d1e;
+  --color-text-secondary: #625c5e;
 
   --color-error: #a0182f;
   --color-success: #28633e;
-  --color-focus: #c41e3a;
+  --color-focus: var(--color-accent);
 
   --radius-sm: 4px;
   --radius-control: 6px;
@@ -111,6 +114,7 @@ a {
 p a,
 .article-bottom a,
 .management-section a {
+  color: var(--color-accent);
   text-decoration: underline;
 }
 a,
@@ -135,7 +139,7 @@ input[type="file"]::file-selector-button {
 a:hover,
 summary:hover,
 .back-button:hover {
-  color: var(--color-accent-hover);
+  color: var(--color-accent);
 }
 :focus-visible {
   outline: 2px solid var(--color-focus);
@@ -201,8 +205,8 @@ time,
   justify-content: center;
   gap: var(--space-2);
   padding: var(--space-2) 20px;
-  background: var(--color-accent);
-  color: var(--color-surface);
+  background: var(--color-primary);
+  color: var(--color-text);
   border: 1px solid transparent;
   border-radius: var(--radius-control);
   font-size: 15px;
@@ -210,8 +214,7 @@ time,
 }
 .button:hover,
 .button:active {
-  background: var(--color-accent-hover);
-  color: var(--color-surface);
+  border-color: var(--color-text);
 }
 .button.secondary {
   color: var(--color-text);
@@ -288,18 +291,25 @@ button:disabled {
 }
 .brand-icon {
   grid-row: 1/3;
-  width: 36px;
+  width: 30px;
   aspect-ratio: 1;
-  background-color: var(--color-accent);
-  mask: url("../docs/AWS Student Builder Group_RGB_Program Icon_Mint (1).png")
-    center / contain no-repeat;
+  background: var(--program-icon) center / contain no-repeat;
+}
+.brand strong,
+.brand-caption {
+  text-align-last: justify;
+  white-space: nowrap;
 }
 .brand strong {
   font: 800 22px/1.1 var(--font-sans);
 }
 .brand-caption {
   font: 500 12px/1.2 var(--font-sans);
+  letter-spacing: 0.06em;
   color: var(--color-text-secondary);
+}
+.nav-toggle {
+  display: none;
 }
 .site-header nav {
   gap: clamp(24px, 3vw, 56px);
@@ -314,7 +324,7 @@ button:disabled {
 .site-header nav a[aria-current] {
   font-weight: 700;
   color: var(--color-accent);
-  text-decoration: underline 2px;
+  text-decoration: underline 2px currentColor;
   text-underline-offset: 7px;
 }
 .site-footer {
@@ -379,7 +389,7 @@ body:has(.home-hero) {
   z-index: -1;
   pointer-events: none;
   width: min(56%, 81svh, 880px);
-  color: var(--color-accent);
+  color: var(--color-graphic);
   mask-image: linear-gradient(205deg, black 32%, transparent 85%);
 }
 .hero-network:first-child {
@@ -512,7 +522,7 @@ figcaption span:last-child {
   grid-area: 1/1;
   width: min(100%, 520px);
   justify-self: center;
-  color: var(--color-accent);
+  color: var(--color-graphic);
   font-weight: 600;
 }
 .resource-labels {
@@ -585,8 +595,11 @@ figcaption span:last-child {
   text-underline-offset: 0.22em;
   padding-block: var(--space-2);
 }
+.home-contact svg {
+  color: var(--color-graphic);
+}
 .home-contact a:hover {
-  color: var(--color-accent-hover);
+  text-decoration-thickness: 2px;
 }
 @media (max-width: 1100px) {
   .technology dl {
@@ -682,7 +695,7 @@ figcaption span:last-child {
   content: "";
   width: 6px;
   height: 6px;
-  background: currentColor;
+  background: var(--color-graphic);
 }
 .session-card :is(h2, h3) {
   font-family: var(--font-sans);
@@ -699,7 +712,7 @@ figcaption span:last-child {
   outline-offset: var(--space-1);
 }
 .session-card:is(:hover, :focus-within) a {
-  color: var(--color-accent-hover);
+  color: var(--color-accent);
 }
 .card-content p {
   margin-top: var(--space-1);
@@ -724,12 +737,12 @@ figcaption span:last-child {
   object-fit: contain;
 }
 .card-arrow {
+  color: var(--color-graphic);
   flex: none;
   transition: transform var(--duration-normal) var(--ease-ui);
 }
 .session-card:is(:hover, :focus-within) .card-arrow {
   transform: translateX(4px);
-  color: var(--color-accent);
 }
 /* Editor */
 .field,
@@ -947,7 +960,7 @@ input[type="file"]::file-selector-button {
 .desktop-toc a[aria-current],
 .mobile-toc a[aria-current] {
   color: var(--color-accent);
-  border-left: 2px solid var(--color-accent);
+  border-left: 2px solid currentColor;
   font-weight: 600;
   background: var(--color-surface);
 }
@@ -995,7 +1008,7 @@ input[type="file"]::file-selector-button {
   margin-block: 8px;
 }
 .markdown blockquote {
-  border-left: 3px solid var(--color-accent);
+  border-left: 3px solid var(--color-graphic);
   padding: 4px 20px;
   color: var(--color-text-secondary);
   background: var(--color-surface);
@@ -1139,6 +1152,7 @@ input[type="file"]::file-selector-button {
   accent-color: var(--color-accent);
 }
 .markdown a {
+  color: var(--color-accent);
   text-decoration: underline;
 }
 .markdown pre,
@@ -1168,7 +1182,7 @@ input[type="file"]::file-selector-button {
 }
 .toc-sticky a:hover,
 .mobile-toc a:hover {
-  color: var(--color-accent-hover);
+  color: var(--color-accent);
   text-decoration: underline;
 }
 .mobile-toc summary {
@@ -1202,7 +1216,10 @@ input[type="file"]::file-selector-button {
   }
 }
 @media (max-width: 767px) {
-  .site-header,
+  .site-header {
+    min-height: 68px;
+    z-index: 2;
+  }
   .site-footer {
     flex-direction: column;
     align-items: stretch;
@@ -1210,19 +1227,50 @@ input[type="file"]::file-selector-button {
     gap: var(--space-1);
   }
   .brand {
-    align-self: start;
     column-gap: var(--space-2);
   }
   .brand strong {
     font-size: 20px;
+    letter-spacing: 0.01em;
+  }
+  .brand-caption {
+    letter-spacing: normal;
   }
   .brand-icon {
-    width: 32px;
+    width: 28px;
+  }
+  .nav-toggle {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    color: var(--color-text);
+  }
+  .nav-toggle[aria-expanded="false"] + nav {
+    display: none;
   }
   .site-header nav {
-    gap: var(--space-2);
-    flex-wrap: wrap;
-    font-size: 14px;
+    position: absolute;
+    top: 100%;
+    right: var(--gutter);
+    width: min(260px, calc(100% - 2 * var(--gutter)));
+    max-height: calc(100dvh - 80px);
+    overflow-y: auto;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: var(--space-2);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    box-shadow: 0 8px 24px rgb(33 29 30 / 10%);
+  }
+  .site-header nav a {
+    min-height: 48px;
+    padding-inline: var(--space-3);
+  }
+  .site-header nav a:hover {
+    background: var(--color-hero);
   }
   .main-content {
     padding-block: var(--space-8) var(--space-12);
@@ -1235,7 +1283,6 @@ input[type="file"]::file-selector-button {
     --section-gap: var(--space-8);
     --columns: minmax(0, 1fr);
   }
-  .home-hero,
   .page-intro {
     display: block;
   }
@@ -1244,7 +1291,9 @@ input[type="file"]::file-selector-button {
     gap: var(--space-6);
   }
   .home-hero {
-    padding: 36px var(--gutter) 52px;
+    row-gap: var(--space-8);
+    padding: 36px var(--gutter) 48px;
+    text-align: center;
   }
   .hero-network,
   .hero-network:last-child {
@@ -1259,11 +1308,15 @@ input[type="file"]::file-selector-button {
     padding-inline: var(--space-4);
   }
   .home-hero .button-row {
+    justify-content: center;
     margin-top: var(--space-4);
     gap: var(--space-3);
   }
   .home-hero h1 {
     font-size: clamp(30px, 9.6vw, 42px);
+  }
+  .home-hero .eyebrow {
+    text-wrap: balance;
   }
   .home-hero .eyebrow,
   .page-intro .eyebrow {
@@ -1277,11 +1330,12 @@ input[type="file"]::file-selector-button {
     margin-top: var(--space-3);
     line-height: 1.6;
     max-width: 22em;
+    margin-inline: auto;
     text-wrap: balance;
   }
   .cloud-graphic {
-    width: min(68%, 284px);
-    margin: 32px auto 0;
+    grid-row: 1;
+    width: min(86%, 380px);
   }
   .cloud-graphic figcaption {
     font-size: 12px;

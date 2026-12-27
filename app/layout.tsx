@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import "./globals.css";
 import { BackButton } from "@/components/back-button";
+import { FooterTools } from "@/components/footer-tools";
 import { Navigation } from "@/components/navigation";
 
 export const metadata: Metadata = {
@@ -22,11 +23,9 @@ export default function RootLayout({
           본문으로 바로가기
         </a>
         <header className="site-header page-shell">
-          <Link href="/" className="brand" aria-label="ASBG Sogang 홈">
+          <Link href="/" className="brand" aria-label="ASBG SOGANG 홈">
             <span className="brand-icon" aria-hidden="true" />
-            <strong>
-              ASBG <span>Sogang</span>
-            </strong>
+            <strong>ASBG SOGANG</strong>
             <span className="brand-caption">AWS Student Builder Group</span>
           </Link>
           <Navigation />
@@ -39,10 +38,7 @@ export default function RootLayout({
           <p>AWS Student Builder Group at Sogang Univ</p>
           <div className="footer-end">
             <p>함께 배우고, 직접 만들고, 경험을 나눕니다.</p>
-            <details className="footer-tools">
-              <summary aria-label="사이트 도구">···</summary>
-              <Link href="/sessions/manage">기록 업로드·수정·삭제</Link>
-            </details>
+            <FooterTools />
           </div>
         </footer>
       </body>
